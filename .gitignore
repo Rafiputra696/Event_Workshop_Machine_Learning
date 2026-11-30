@@ -1,0 +1,5 @@
+target/
+build/
+dist/
+.nb-gradle/
+nbactions.xml
