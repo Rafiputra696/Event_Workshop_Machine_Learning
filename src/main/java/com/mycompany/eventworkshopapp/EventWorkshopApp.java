@@ -4,6 +4,8 @@
 
 package com.mycompany.eventworkshopapp;
 
+import com.mycompany.eventworkshopapp.ui.FormUtama;
+
 /**
  *
  * @author lenovo
@@ -11,6 +13,10 @@ package com.mycompany.eventworkshopapp;
 public class EventWorkshopApp {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        java.awt.EventQueue.invokeLater(() -> {
+            FormUtama utama = new FormUtama();
+            utama.setLocationRelativeTo(null);
+            utama.setVisible(true);
+        });
     }
 }
