@@ -4,6 +4,7 @@
 
 package com.mycompany.eventworkshopapp;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import com.mycompany.eventworkshopapp.ui.FormUtama;
 
 /**
@@ -13,6 +14,8 @@ import com.mycompany.eventworkshopapp.ui.FormUtama;
 public class EventWorkshopApp {
 
     public static void main(String[] args) {
+        FlatLightLaf.setup();
+
         java.awt.EventQueue.invokeLater(() -> {
             FormUtama utama = new FormUtama();
             utama.setLocationRelativeTo(null);

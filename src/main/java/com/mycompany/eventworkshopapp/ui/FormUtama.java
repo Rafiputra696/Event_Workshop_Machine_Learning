@@ -28,10 +28,10 @@ public class FormUtama extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
+        btnSesiWorkshop = new javax.swing.JButton();
+        btnPeserta = new javax.swing.JButton();
+        btnPendaftaran = new javax.swing.JButton();
+        btnPembayaran = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
@@ -39,33 +39,33 @@ public class FormUtama extends javax.swing.JFrame {
         setBackground(new java.awt.Color(248, 250, 252));
         setPreferredSize(new java.awt.Dimension(520, 380));
 
-        jButton1.setBackground(new java.awt.Color(37, 99, 235));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Data Sesi Workshop");
-        jButton1.setPreferredSize(new java.awt.Dimension(215, 55));
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnSesiWorkshop.setBackground(new java.awt.Color(37, 99, 235));
+        btnSesiWorkshop.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSesiWorkshop.setForeground(new java.awt.Color(255, 255, 255));
+        btnSesiWorkshop.setText("Data Sesi Workshop");
+        btnSesiWorkshop.setPreferredSize(new java.awt.Dimension(215, 55));
+        btnSesiWorkshop.addActionListener(this::btnSesiWorkshopActionPerformed);
 
-        jButton2.setBackground(new java.awt.Color(51, 65, 85));
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton2.setForeground(new java.awt.Color(255, 255, 255));
-        jButton2.setText("Data Peserta");
-        jButton2.setPreferredSize(new java.awt.Dimension(215, 55));
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnPeserta.setBackground(new java.awt.Color(51, 65, 85));
+        btnPeserta.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPeserta.setForeground(new java.awt.Color(255, 255, 255));
+        btnPeserta.setText("Data Peserta");
+        btnPeserta.setPreferredSize(new java.awt.Dimension(215, 55));
+        btnPeserta.addActionListener(this::btnPesertaActionPerformed);
 
-        jButton3.setBackground(new java.awt.Color(37, 99, 235));
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 255, 255));
-        jButton3.setText("Pendaftaran Sesi");
-        jButton3.setPreferredSize(new java.awt.Dimension(215, 55));
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnPendaftaran.setBackground(new java.awt.Color(37, 99, 235));
+        btnPendaftaran.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPendaftaran.setForeground(new java.awt.Color(255, 255, 255));
+        btnPendaftaran.setText("Pendaftaran Sesi");
+        btnPendaftaran.setPreferredSize(new java.awt.Dimension(215, 55));
+        btnPendaftaran.addActionListener(this::btnPendaftaranActionPerformed);
 
-        jButton4.setBackground(new java.awt.Color(51, 65, 85));
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("Pembayaran & Status");
-        jButton4.setPreferredSize(new java.awt.Dimension(215, 55));
-        jButton4.addActionListener(this::jButton4ActionPerformed);
+        btnPembayaran.setBackground(new java.awt.Color(51, 65, 85));
+        btnPembayaran.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnPembayaran.setForeground(new java.awt.Color(255, 255, 255));
+        btnPembayaran.setText("Pembayaran & Status");
+        btnPembayaran.setPreferredSize(new java.awt.Dimension(215, 55));
+        btnPembayaran.addActionListener(this::btnPembayaranActionPerformed);
 
         jPanel1.setBackground(new java.awt.Color(30, 41, 59));
         jPanel1.setPreferredSize(new java.awt.Dimension(520, 75));
@@ -99,16 +99,16 @@ public class FormUtama extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(16, 16, 16)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnSesiWorkshop, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btnPendaftaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                                .addComponent(btnPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(17, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -118,41 +118,45 @@ public class FormUtama extends javax.swing.JFrame {
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(28, 28, 28)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSesiWorkshop, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(55, 55, 55)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnPendaftaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPembayaran, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(144, 144, 144))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnSesiWorkshopActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSesiWorkshopActionPerformed
         FormSesiWorkshop form = new FormSesiWorkshop();
-        form.setLocationRelativeTo(null);
+        form.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        form.setLocationRelativeTo(this);
         form.setVisible(true);
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_btnSesiWorkshopActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPesertaActionPerformed
         FormPeserta form = new FormPeserta();
-        form.setLocationRelativeTo(null);
+        form.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        form.setLocationRelativeTo(this);
         form.setVisible(true);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    }//GEN-LAST:event_btnPesertaActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnPendaftaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPendaftaranActionPerformed
         FormPendaftaran form = new FormPendaftaran();
-        form.setLocationRelativeTo(null);
+        form.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        form.setLocationRelativeTo(this);
         form.setVisible(true);   // TODO add your handling code here:
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnPendaftaranActionPerformed
 
-    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+    private void btnPembayaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPembayaranActionPerformed
         FormPembayaran form = new FormPembayaran();
-        form.setLocationRelativeTo(null);
+        form.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        form.setLocationRelativeTo(this);
         form.setVisible(true);
-    }//GEN-LAST:event_jButton4ActionPerformed
+    }//GEN-LAST:event_btnPembayaranActionPerformed
 
     /**
      * @param args the command line arguments
@@ -180,10 +184,10 @@ public class FormUtama extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
+    private javax.swing.JButton btnPembayaran;
+    private javax.swing.JButton btnPendaftaran;
+    private javax.swing.JButton btnPeserta;
+    private javax.swing.JButton btnSesiWorkshop;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
