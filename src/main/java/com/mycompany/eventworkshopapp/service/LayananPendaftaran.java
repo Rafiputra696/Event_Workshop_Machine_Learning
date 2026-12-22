@@ -18,7 +18,7 @@ public class LayananPendaftaran {
     
 //    pemesanan kolektif
     public double hitungTagihan(Peserta p, double hargaDasar, int jumlahTiket){
-        return hitugTagihan(p, hargaDasar, jumlahTiket, 0);
+        return hitungTagihan(p, hargaDasar, jumlahTiket, 0);
     }
     
 //    dengan voucer (diskonVoucer dalam persen, 0 sampai 100)
