@@ -28,35 +28,38 @@ public class FormPeserta extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        txtNamaPeserta = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        txtKontakPeserta = new javax.swing.JLabel();
-        jTextField2 = new javax.swing.JTextField();
-        cmbKategoriPeserta = new javax.swing.JLabel();
         btnSimpanPeserta = new javax.swing.JButton();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        jLabel1 = new javax.swing.JLabel();
+        Lblnamapeserta = new javax.swing.JLabel();
+        txtNamaPeserta = new javax.swing.JTextField();
+        LblKontakPeserta = new javax.swing.JLabel();
+        txtKontakPeserta = new javax.swing.JTextField();
+        cmbKategoriPeserta = new javax.swing.JLabel();
+        cmbTipePeserta = new javax.swing.JComboBox<>();
         btnResetPeserta = new javax.swing.JButton();
         btnKembali = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPeserta = new javax.swing.JTable();
+        Btnsimpanpeserta = new javax.swing.JButton();
+
+        btnSimpanPeserta.setText("Simpan Data Peserta");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("DATA PESERTA");
 
-        txtNamaPeserta.setText("Nama Lengkap");
+        Lblnamapeserta.setText("Nama Lengkap");
 
-        txtKontakPeserta.setText("Email / No. HP");
+        txtNamaPeserta.addActionListener(this::txtNamaPesertaActionPerformed);
 
-        jTextField2.addActionListener(this::jTextField2ActionPerformed);
+        LblKontakPeserta.setText("Email / No. HP");
 
-        cmbKategoriPeserta.setText("Kategori Peserta");
+        txtKontakPeserta.addActionListener(this::txtKontakPesertaActionPerformed);
 
-        btnSimpanPeserta.setText("Simpan Data Peserta");
+        cmbKategoriPeserta.setText("Kategori / Tipe Peserta");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Umum", "Mahasiswa", "VIP" }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        cmbTipePeserta.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Umum", "Mahasiswa", "VIP" }));
+        cmbTipePeserta.addActionListener(this::cmbTipePesertaActionPerformed);
 
         btnResetPeserta.setText("Reset");
 
@@ -71,10 +74,21 @@ public class FormPeserta extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "ID", "Nama", "Kontak", "Tipe Peserta"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         jScrollPane1.setViewportView(tblPeserta);
+        tblPeserta.getAccessibleContext().setAccessibleName("");
+
+        Btnsimpanpeserta.setText("Simpan Data Peserta");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -84,24 +98,25 @@ public class FormPeserta extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnSimpanPeserta)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(70, 70, 70)
+                        .addComponent(Btnsimpanpeserta)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnResetPeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnKembali))
+                        .addComponent(btnKembali)
+                        .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel1)
-                            .addComponent(txtNamaPeserta)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtKontakPeserta)
-                            .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(Lblnamapeserta)
+                            .addComponent(txtNamaPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LblKontakPeserta)
+                            .addComponent(txtKontakPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbKategoriPeserta)
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
+                            .addComponent(cmbTipePeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 375, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 198, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addGap(77, 77, 77))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,40 +126,44 @@ public class FormPeserta extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel1)
                         .addGap(18, 18, 18)
-                        .addComponent(txtNamaPeserta)
+                        .addComponent(Lblnamapeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtNamaPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(txtKontakPeserta)
+                        .addComponent(LblKontakPeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtKontakPeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(cmbKategoriPeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cmbTipePeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnSimpanPeserta)
                     .addComponent(btnResetPeserta)
-                    .addComponent(btnKembali))
+                    .addComponent(btnKembali)
+                    .addComponent(Btnsimpanpeserta))
                 .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
+    private void txtKontakPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtKontakPesertaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTextField2ActionPerformed
+    }//GEN-LAST:event_txtKontakPesertaActionPerformed
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+    private void cmbTipePesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipePesertaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+    }//GEN-LAST:event_cmbTipePesertaActionPerformed
 
     private void btnKembaliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKembaliActionPerformed
         this.dispose();        // TODO add your handling code here:
     }//GEN-LAST:event_btnKembaliActionPerformed
+
+    private void txtNamaPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaPesertaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNamaPesertaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -172,17 +191,18 @@ public class FormPeserta extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Btnsimpanpeserta;
+    private javax.swing.JLabel LblKontakPeserta;
+    private javax.swing.JLabel Lblnamapeserta;
     private javax.swing.JButton btnKembali;
     private javax.swing.JButton btnResetPeserta;
     private javax.swing.JButton btnSimpanPeserta;
     private javax.swing.JLabel cmbKategoriPeserta;
-    private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JComboBox<String> cmbTipePeserta;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
     private javax.swing.JTable tblPeserta;
-    private javax.swing.JLabel txtKontakPeserta;
-    private javax.swing.JLabel txtNamaPeserta;
+    private javax.swing.JTextField txtKontakPeserta;
+    private javax.swing.JTextField txtNamaPeserta;
     // End of variables declaration//GEN-END:variables
 }
