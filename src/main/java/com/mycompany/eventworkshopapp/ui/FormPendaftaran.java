@@ -17,8 +17,55 @@ public class FormPendaftaran extends javax.swing.JFrame {
      */
     public FormPendaftaran() {
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        cmbStatusDaftar.setEnabled(false);
+        btnHitungDaftar.addActionListener(e -> daftar());
+        btnBatalDaftar.addActionListener(e -> batal());
+        tampilData();
     }
 
+    private void daftar() {
+        try {
+            int jumlah = Integer.parseInt(txtJumlahTiket.getText().trim());
+            if (jumlah < 1) throw new NumberFormatException();
+            new com.mycompany.eventworkshopapp.dao.PendaftaranDAO().daftar(
+                    txtNamaPeserta.getText().trim(), txtKodeSesi.getText().trim(), jumlah);
+            btnreset.doClick();
+            tampilData();
+            javax.swing.JOptionPane.showMessageDialog(this, "Pendaftaran berhasil.");
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Jumlah tiket harus angka minimal 1.");
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    private void batal() {
+        int b = tblPendaftaran.getSelectedRow();
+        if (b < 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Pilih data dulu.");
+            return;
+        }
+        try {
+            new com.mycompany.eventworkshopapp.dao.PendaftaranDAO()
+                    .batal((Integer) tblPendaftaran.getValueAt(b, 0));
+            tampilData();
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }
+
+    private void tampilData() {
+        var model = (javax.swing.table.DefaultTableModel) tblPendaftaran.getModel();
+        model.setRowCount(0);
+        try {
+            for (Object[] baris : new com.mycompany.eventworkshopapp.dao.PendaftaranDAO().ambilSemua()) {
+                model.addRow(baris);
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat: " + ex.getMessage());
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -47,6 +94,7 @@ public class FormPendaftaran extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
         txtJumlahTiket = new javax.swing.JTextField();
         btnreset = new javax.swing.JButton();
+        btnBatalDaftar = new javax.swing.JButton();
 
         javax.swing.GroupLayout jLayeredPane1Layout = new javax.swing.GroupLayout(jLayeredPane1);
         jLayeredPane1.setLayout(jLayeredPane1Layout);
@@ -117,6 +165,8 @@ public class FormPendaftaran extends javax.swing.JFrame {
         btnreset.setText("Reset");
         btnreset.addActionListener(this::btnresetActionPerformed);
 
+        btnBatalDaftar.setText("Batalkan");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -126,7 +176,9 @@ public class FormPendaftaran extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnKembali)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnreset))
+                        .addComponent(btnreset)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btnBatalDaftar))
                     .addGroup(layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -203,7 +255,8 @@ public class FormPendaftaran extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnKembali)
-                    .addComponent(btnreset))
+                    .addComponent(btnreset)
+                    .addComponent(btnBatalDaftar))
                 .addContainerGap())
         );
 
@@ -269,6 +322,7 @@ public class FormPendaftaran extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBatalDaftar;
     private javax.swing.JButton btnHitungDaftar;
     private javax.swing.JButton btnKembali;
     private javax.swing.JButton btnreset;

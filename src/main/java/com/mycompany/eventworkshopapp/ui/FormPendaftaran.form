@@ -46,6 +46,8 @@
                       <Component id="btnKembali" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="btnreset" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="btnBatalDaftar" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" attributes="0">
                       <EmptySpace max="-2" attributes="0"/>
@@ -146,6 +148,7 @@
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="btnKembali" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnreset" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnBatalDaftar" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
@@ -276,6 +279,11 @@
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnresetActionPerformed"/>
       </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnBatalDaftar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Batalkan"/>
+      </Properties>
     </Component>
   </SubComponents>
 </Form>
