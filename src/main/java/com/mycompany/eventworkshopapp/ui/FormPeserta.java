@@ -21,6 +21,9 @@ public class FormPeserta extends javax.swing.JFrame {
         Btnsimpanpeserta.addActionListener(e -> simpan());
         btnResetPeserta.addActionListener(e -> reset());
         tampilData();
+        btnUbahPeserta.addActionListener(e -> ubah());
+        btnHapusPeserta.addActionListener(e -> hapus());
+        tblPeserta.getSelectionModel().addListSelectionListener(e -> isiForm());
     }
 
     private void simpan() {
@@ -61,6 +64,55 @@ public class FormPeserta extends javax.swing.JFrame {
         txtKontakPeserta.setText("");
         cmbTipePeserta.setSelectedIndex(0);
     }
+    
+    private void isiForm() {
+        int baris = tblPeserta.getSelectedRow();
+        if (baris < 0) return;
+        txtNamaPeserta.setText(tblPeserta.getValueAt(baris, 1).toString());
+        txtKontakPeserta.setText(tblPeserta.getValueAt(baris, 2).toString());
+        cmbTipePeserta.setSelectedItem(tblPeserta.getValueAt(baris, 3).toString());
+    }
+
+    private void ubah() {
+        int baris = tblPeserta.getSelectedRow();
+        String nama = txtNamaPeserta.getText().trim();
+        String kontak = txtKontakPeserta.getText().trim();
+        if (baris < 0 || nama.isEmpty() || kontak.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Pilih data dan lengkapi isiannya.");
+            return;
+        }
+        int id = (Integer) tblPeserta.getValueAt(baris, 0);
+        var p = new com.mycompany.eventworkshopapp.model.Peserta(id, nama, kontak);
+        p.setTipePeserta(cmbTipePeserta.getSelectedItem().toString());
+        try {
+            new com.mycompany.eventworkshopapp.dao.PesertaDAO().ubah(p);
+            reset();
+            tampilData();
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal mengubah: " + ex.getMessage());
+        }
+    }
+
+    private void hapus() {
+        int baris = tblPeserta.getSelectedRow();
+        if (baris < 0) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Pilih data dulu.");
+            return;
+        }
+        if (javax.swing.JOptionPane.showConfirmDialog(this, "Hapus peserta ini?", "Konfirmasi",
+                javax.swing.JOptionPane.YES_NO_OPTION) != javax.swing.JOptionPane.YES_OPTION) {
+            return;
+        }
+        int id = (Integer) tblPeserta.getValueAt(baris, 0);
+        try {
+            new com.mycompany.eventworkshopapp.dao.PesertaDAO().hapus(id);
+            reset();
+            tampilData();
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Gagal menghapus. Peserta yang sudah pernah mendaftar tidak bisa dihapus.\n" + ex.getMessage());
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -84,6 +136,8 @@ public class FormPeserta extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblPeserta = new javax.swing.JTable();
         Btnsimpanpeserta = new javax.swing.JButton();
+        btnUbahPeserta = new javax.swing.JButton();
+        btnHapusPeserta = new javax.swing.JButton();
 
         btnSimpanPeserta.setText("Simpan Data Peserta");
 
@@ -133,6 +187,11 @@ public class FormPeserta extends javax.swing.JFrame {
 
         Btnsimpanpeserta.setText("Simpan Data Peserta");
 
+        btnUbahPeserta.setText("Ubah");
+        btnUbahPeserta.addActionListener(this::btnUbahPesertaActionPerformed);
+
+        btnHapusPeserta.setText("Hapus");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -145,6 +204,10 @@ public class FormPeserta extends javax.swing.JFrame {
                         .addComponent(Btnsimpanpeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnResetPeserta)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnUbahPeserta)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnHapusPeserta)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnKembali)
                         .addContainerGap())
@@ -181,11 +244,13 @@ public class FormPeserta extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cmbTipePeserta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 275, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 35, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnResetPeserta)
                     .addComponent(btnKembali)
-                    .addComponent(Btnsimpanpeserta))
+                    .addComponent(Btnsimpanpeserta)
+                    .addComponent(btnUbahPeserta)
+                    .addComponent(btnHapusPeserta))
                 .addContainerGap())
         );
 
@@ -207,6 +272,10 @@ public class FormPeserta extends javax.swing.JFrame {
     private void txtNamaPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNamaPesertaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNamaPesertaActionPerformed
+
+    private void btnUbahPesertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUbahPesertaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnUbahPesertaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -237,9 +306,11 @@ public class FormPeserta extends javax.swing.JFrame {
     private javax.swing.JButton Btnsimpanpeserta;
     private javax.swing.JLabel LblKontakPeserta;
     private javax.swing.JLabel Lblnamapeserta;
+    private javax.swing.JButton btnHapusPeserta;
     private javax.swing.JButton btnKembali;
     private javax.swing.JButton btnResetPeserta;
     private javax.swing.JButton btnSimpanPeserta;
+    private javax.swing.JButton btnUbahPeserta;
     private javax.swing.JLabel cmbKategoriPeserta;
     private javax.swing.JComboBox<String> cmbTipePeserta;
     private javax.swing.JLabel jLabel1;

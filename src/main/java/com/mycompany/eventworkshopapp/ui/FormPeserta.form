@@ -38,6 +38,10 @@
                       <Component id="Btnsimpanpeserta" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnResetPeserta" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="btnUbahPeserta" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="btnHapusPeserta" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                       <Component id="btnKembali" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
@@ -82,11 +86,13 @@
                   </Group>
                   <Component id="jScrollPane1" min="-2" pref="275" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace pref="44" max="32767" attributes="0"/>
+              <EmptySpace pref="35" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="btnResetPeserta" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnKembali" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="Btnsimpanpeserta" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnUbahPeserta" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnHapusPeserta" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
@@ -181,6 +187,19 @@
     <Component class="javax.swing.JButton" name="Btnsimpanpeserta">
       <Properties>
         <Property name="text" type="java.lang.String" value="Simpan Data Peserta"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnUbahPeserta">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Ubah"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnUbahPesertaActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnHapusPeserta">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Hapus"/>
       </Properties>
     </Component>
   </SubComponents>

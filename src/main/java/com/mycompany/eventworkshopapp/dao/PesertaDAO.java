@@ -40,5 +40,22 @@ public class PesertaDAO {
         }
         return daftar;
     }
+        public void ubah(Peserta p) throws SQLException {
+        String sql = "UPDATE peserta SET nama_peserta=?, kontak=?, tipe_peserta=? WHERE id_peserta=?";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNamaPeserta());
+            ps.setString(2, p.getKontak());
+            ps.setString(3, p.getTipePeserta());
+            ps.setInt(4, p.getIdPeserta());
+            ps.executeUpdate();
+        }
+    }
 
+    public void hapus(int id) throws SQLException {
+        String sql = "DELETE FROM peserta WHERE id_peserta=?";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+        }
+    }
 }
