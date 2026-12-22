@@ -17,6 +17,49 @@ public class FormPeserta extends javax.swing.JFrame {
      */
     public FormPeserta() {
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        Btnsimpanpeserta.addActionListener(e -> simpan());
+        btnResetPeserta.addActionListener(e -> reset());
+        tampilData();
+    }
+
+    private void simpan() {
+        String nama = txtNamaPeserta.getText().trim();
+        String kontak = txtKontakPeserta.getText().trim();
+        if (nama.isEmpty() || kontak.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Nama dan kontak wajib diisi.");
+            return;
+        }
+        com.mycompany.eventworkshopapp.model.Peserta p =
+                new com.mycompany.eventworkshopapp.model.Peserta(0, nama, kontak);
+        p.setTipePeserta(cmbTipePeserta.getSelectedItem().toString());
+        try {
+            new com.mycompany.eventworkshopapp.dao.PesertaDAO().tambah(p);
+            reset();
+            tampilData();
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal menyimpan: " + ex.getMessage());
+        }
+    }
+
+    private void tampilData() {
+        javax.swing.table.DefaultTableModel model =
+                (javax.swing.table.DefaultTableModel) tblPeserta.getModel();
+        model.setRowCount(0);
+        try {
+            for (var p : new com.mycompany.eventworkshopapp.dao.PesertaDAO().ambilSemua()) {
+                model.addRow(new Object[]{p.getIdPeserta(), p.getNamaPeserta(),
+                    p.getKontak(), p.getTipePeserta()});
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat data: " + ex.getMessage());
+        }
+    }
+
+    private void reset() {
+        txtNamaPeserta.setText("");
+        txtKontakPeserta.setText("");
+        cmbTipePeserta.setSelectedIndex(0);
     }
 
     /**

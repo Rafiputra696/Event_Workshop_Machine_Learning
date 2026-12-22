@@ -1,0 +1,44 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.eventworkshopapp.dao;
+
+/**
+ *
+ * @author ASUS
+ */
+import com.mycompany.eventworkshopapp.database.KoneksiDB;
+import com.mycompany.eventworkshopapp.model.Peserta;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PesertaDAO {
+    public void tambah(Peserta p) throws SQLException {
+        String sql = "INSERT INTO peserta (nama_peserta, kontak, tipe_peserta) VALUES (?, ?, ?)";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, p.getNamaPeserta());
+            ps.setString(2, p.getKontak());
+            ps.setString(3, p.getTipePeserta());
+            ps.executeUpdate();
+        }
+    }
+
+    public List<Peserta> ambilSemua() throws SQLException {
+        List<Peserta> daftar = new ArrayList<>();
+        String sql = "SELECT * FROM peserta ORDER BY id_peserta";
+        try (Connection c = KoneksiDB.getKoneksi();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Peserta p = new Peserta(rs.getInt("id_peserta"),
+                        rs.getString("nama_peserta"), rs.getString("kontak"));
+                p.setTipePeserta(rs.getString("tipe_peserta"));
+                daftar.add(p);
+            }
+        }
+        return daftar;
+    }
+
+}

@@ -12,7 +12,9 @@ public class Peserta {
     private int idPeserta;
     private String namaPeserta;
     private String kontak;
+    private String tipePeserta = "Umum";
     
+
     public Peserta(){
     }
     
@@ -30,7 +32,9 @@ public class Peserta {
     public String getKontak() { return kontak; }
     public void setKontak(String kontak) { this.kontak = kontak; }
 
-    public String getTipePeserta() { return "Umum"; }
+    public String getTipePeserta() { return tipePeserta; }
+    public void setTipePeserta(String tipePeserta) { this.tipePeserta = tipePeserta; }
 
     public double hitungBiaya(double hargaDasar) { return hargaDasar; }
+
 }
