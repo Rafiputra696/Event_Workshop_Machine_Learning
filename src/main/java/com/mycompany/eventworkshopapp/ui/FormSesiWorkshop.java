@@ -17,6 +17,66 @@ public class FormSesiWorkshop extends javax.swing.JFrame {
      */
     public FormSesiWorkshop() {
         initComponents();
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        cmbSumberSesi.setModel(new javax.swing.DefaultComboBoxModel<>(new String[]{
+            "Instruktur Internal", "Instruktur Tamu", "Laboratorium Komputer", "Aula"}));
+        btnSimpanSesi.addActionListener(e -> proses(false));
+        btnUbahSesi.addActionListener(e -> proses(true));
+        tblSesiWorkshop.getSelectionModel().addListSelectionListener(e -> isiForm());
+        tampilData();
+    }
+
+    private void proses(boolean ubah) {
+        try {
+            String id = txtIdSesi.getText();
+            String judul = txtJudulSesi.getText().trim();
+            double harga = Double.parseDouble(txtHargaDasar.getText().trim());
+            int kuota = Integer.parseInt(txtKuotaTotal.getText().trim());
+            var jadwal = java.sql.Date.valueOf(txtTanggalSesi.getText().trim());
+            if (judul.isEmpty() || harga < 0 || kuota < 1 || (ubah && id.isEmpty())) {
+                throw new IllegalArgumentException();
+            }
+            var s = new com.mycompany.eventworkshopapp.model.SesiWorkshop(id, judul,
+                    cmbSumberSesi.getSelectedItem().toString(), jadwal, harga, kuota, 0);
+            var dao = new com.mycompany.eventworkshopapp.dao.SesiWorkshopDAO();
+            if (!ubah) {
+                dao.tambah(s);
+            } else if (!dao.ubah(s)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Kuota lebih kecil dari jumlah yang sudah terdaftar.");
+                return;
+            }
+            btnResetSesi.doClick();
+            tampilData();
+        } catch (IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cek isian: judul wajib, harga dan kuota angka, tanggal YYYY-MM-DD. Untuk Ubah, pilih baris dulu.");
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal: " + ex.getMessage());
+        }
+    }
+
+    private void tampilData() {
+        var model = (javax.swing.table.DefaultTableModel) tblSesiWorkshop.getModel();
+        model.setRowCount(0);
+        try {
+            for (var s : new com.mycompany.eventworkshopapp.dao.SesiWorkshopDAO().ambilSemua()) {
+                model.addRow(new Object[]{s.idSesi(), s.sumber(), s.judul(), s.jadwal(),
+                    java.math.BigDecimal.valueOf(s.hargaDasar()).toPlainString(), s.kuotaTotal(), s.sisaKuota()});
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Gagal memuat: " + ex.getMessage());
+        }
+    }
+
+    private void isiForm() {
+        int b = tblSesiWorkshop.getSelectedRow();
+        if (b < 0) return;
+        javax.swing.JTextField[] kolom = {txtIdSesi, null, txtJudulSesi, txtTanggalSesi,
+            txtHargaDasar, txtKuotaTotal, txtSisaKuota};
+        for (int i = 0; i < kolom.length; i++) {
+            if (kolom[i] != null) kolom[i].setText(tblSesiWorkshop.getValueAt(b, i).toString());
+        }
+        cmbSumberSesi.setSelectedItem(tblSesiWorkshop.getValueAt(b, 1));
     }
 
     /**
