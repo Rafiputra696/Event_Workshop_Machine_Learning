@@ -17,8 +17,19 @@ public class FormUtama extends javax.swing.JFrame {
      */
     public FormUtama() {
         initComponents();
+        applyTheme();
     }
-
+    private void applyTheme() {
+        UiTheme.styleWindow(this);
+        jPanel1.setBackground(UiTheme.HEADER);
+        jLabel1.setForeground(java.awt.Color.WHITE);
+        UiTheme.primaryButton(btnSesiWorkshop);
+        UiTheme.secondaryButton(btnPeserta);
+        UiTheme.primaryButton(btnPendaftaran);
+        UiTheme.secondaryButton(btnPembayaran);
+        setSize(560, 360);
+        setLocationRelativeTo(null);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
