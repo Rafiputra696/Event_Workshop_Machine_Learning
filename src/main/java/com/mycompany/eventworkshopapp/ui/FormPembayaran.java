@@ -41,6 +41,8 @@ public class FormPembayaran extends javax.swing.JFrame {
  }
 
     private void applyTheme() {
+        txtIdDaftar.addActionListener(e -> tampilkanTagihan());
+        btnKonfirmasiBayar.addActionListener(e -> konfirmasiBayar());
         // 1. HEADER ATAS (Charcoal + garis aksen Safety Orange 2px)
         JPanel header = new JPanel(new BorderLayout(16, 0));
         header.setBackground(UiTheme.HEADER);
@@ -234,7 +236,59 @@ public class FormPembayaran extends javax.swing.JFrame {
         content.revalidate();
         content.repaint();
     }
+    
+    private String rupiah(java.math.BigDecimal n) {
+    return "Rp " + java.text.NumberFormat
+            .getIntegerInstance(java.util.Locale.forLanguageTag("id-ID")).format(n);
+    }
 
+    private void pesan(String teks) {
+        javax.swing.JOptionPane.showMessageDialog(this, teks);
+    }
+
+    private void tampilkanTagihan() {
+        txtTotalTagihan.setText("");
+        txtStatusDaftar.setText("");
+        try {
+            int id = Integer.parseInt(txtIdDaftar.getText().trim());
+            Object[] data = new com.mycompany.eventworkshopapp.dao.PembayaranDAO().cari(id);
+            txtTotalTagihan.setText(rupiah((java.math.BigDecimal) data[0]));
+            txtStatusDaftar.setText((String) data[1]);
+        } catch (NumberFormatException e) {
+            pesan("ID pendaftaran harus angka.");
+        } catch (java.sql.SQLException e) {
+            pesan(e.getMessage());
+        }
+    }
+
+    private void konfirmasiBayar() {
+        try {
+            int id = Integer.parseInt(txtIdDaftar.getText().trim());
+            String input = txtNominalBayar.getText().trim();
+            if (!input.matches("\\d+|\\d{1,3}(\\.\\d{3})+")) {
+                pesan("Nominal harus angka, contoh 350000.");
+                return;
+            }
+            java.math.BigDecimal nominal = new java.math.BigDecimal(input.replace(".", ""));
+            tampilkanTagihan();
+            if (txtTotalTagihan.getText().isEmpty()) return;
+
+            int jawab = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Bayar pendaftaran " + id + " sebesar " + rupiah(nominal) + "?",
+                    "Konfirmasi", javax.swing.JOptionPane.YES_NO_OPTION);
+            if (jawab != javax.swing.JOptionPane.YES_OPTION) return;
+
+            java.math.BigDecimal kembali = new com.mycompany.eventworkshopapp.dao.PembayaranDAO()
+                    .bayar(id, cmbMetodeBayar.getSelectedItem().toString(), nominal);
+            tampilkanTagihan();
+            pesan("Pembayaran berhasil. Kembalian: " + rupiah(kembali));
+        } catch (NumberFormatException e) {
+            pesan("ID pendaftaran harus angka.");
+        } catch (java.sql.SQLException e) {
+            pesan(e.getMessage());
+        }
+    }
+    
     private void styleFieldLabel(JLabel label, String text) {
         label.setText(text);
         label.setFont(UiTheme.fontHeading(12f));
