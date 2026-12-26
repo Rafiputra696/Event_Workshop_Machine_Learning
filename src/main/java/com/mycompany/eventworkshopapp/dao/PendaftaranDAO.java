@@ -9,7 +9,9 @@ package com.mycompany.eventworkshopapp.dao;
  * @author ASUS
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
+import com.mycompany.eventworkshopapp.model.Mahasiswa;
 import com.mycompany.eventworkshopapp.model.Peserta;
+import com.mycompany.eventworkshopapp.model.Vip;
 import com.mycompany.eventworkshopapp.service.KuotaHabisException;
 import com.mycompany.eventworkshopapp.service.LayananPendaftaran;
 import java.sql.*;
@@ -58,7 +60,14 @@ public class PendaftaranDAO {
             ps.setString(2, kunci);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) throw new SQLException("Peserta belum terdaftar.");
-                Peserta p = new Peserta(rs.getInt("id_peserta"), rs.getString("nama_peserta"), rs.getString("kontak"));
+                int id = rs.getInt("id_peserta");
+                String nama = rs.getString("nama_peserta");
+                String kontak = rs.getString("kontak");
+                Peserta p = switch (rs.getString("tipe_peserta")) {
+                    case "Mahasiswa" -> new Mahasiswa(id, nama, kontak);
+                    case "VIP" -> new Vip(id, nama, kontak);
+                    default -> new Peserta(id, nama, kontak);
+                };
                 if (rs.next()) throw new SQLException("Nama ini lebih dari satu, ketik ID pesertanya.");
                 return p;
             }
