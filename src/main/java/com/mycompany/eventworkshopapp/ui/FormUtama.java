@@ -17,7 +17,8 @@ import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Font;
+import javax.swing.JDialog;
+import javax.swing.JScrollPane;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridBagLayout;
@@ -181,12 +182,29 @@ private void applyTheme() {
         lblActivePill.setForeground(UiTheme.TEXT);
         pillContent.add(lblActivePill);
 
-        JPanel pillWrap = new JPanel(new GridBagLayout());
-        pillWrap.setOpaque(false);
-        pillWrap.add(pillContent);
+        JButton btnAbout = new JButton("ABOUT");
+        btnAbout.setFont(UiTheme.fontMonoBold(10.5f));
+        btnAbout.setForeground(UiTheme.TEXT);
+        btnAbout.setFocusPainted(false);
+        btnAbout.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnAbout.putClientProperty(FlatClientProperties.STYLE,
+                "arc: 4; borderWidth: 1; focusWidth: 0"
+                + "; background: #FFFFFF; borderColor: #D5D1C8"
+                + "; hoverBorderColor: #FF4F00; hoverBackground: #FCFBF7"
+                + "; pressedBackground: #FFF0E8");
+        btnAbout.addActionListener(e -> tampilkanDialogAbout());
+
+        JPanel headerRight = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        headerRight.setOpaque(false);
+        headerRight.add(pillContent);
+        headerRight.add(btnAbout);
+
+        JPanel rightWrap = new JPanel(new GridBagLayout());
+        rightWrap.setOpaque(false);
+        rightWrap.add(headerRight);
 
         jPanel1.add(headerText, BorderLayout.CENTER);
-        jPanel1.add(pillWrap, BorderLayout.EAST);
+        jPanel1.add(rightWrap, BorderLayout.EAST);
 
         // 3. GRID 2x2 MODUL (monokrom setara + aksen Safety Orange tajam)
         setupModuleCard(btnSesiWorkshop, "01", "Data Sesi Workshop",
@@ -279,6 +297,141 @@ private void applyTheme() {
         content.repaint();
     }
 
+    private void tampilkanDialogAbout() {
+        JDialog dialog = new JDialog(this, "About — EventWorkshopApp", true);
+        dialog.setLayout(new BorderLayout());
+        dialog.getContentPane().setBackground(UiTheme.BACKGROUND);
+
+        // Header dialog
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(UiTheme.HEADER);
+        header.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 2, 0, UiTheme.PRIMARY),
+                new EmptyBorder(12, 18, 12, 18)
+        ));
+
+        JLabel title = new JLabel("EVENTWORKSHOPAPP");
+        title.setFont(UiTheme.fontMonoBold(13f));
+        title.setForeground(UiTheme.SIDEBAR_TEXT);
+
+        JLabel ver = new JLabel("v1.0-SNAPSHOT  •  GUI");
+        ver.setFont(UiTheme.fontMono(11f));
+        ver.setForeground(UiTheme.PRIMARY);
+
+        header.add(title, BorderLayout.WEST);
+        header.add(ver, BorderLayout.EAST);
+
+        // Isi utama
+        JPanel body = new JPanel();
+        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        body.setBackground(UiTheme.SURFACE);
+        body.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UiTheme.BORDER),
+                new EmptyBorder(16, 18, 16, 18)
+        ));
+
+        JLabel lblApp = new JLabel("<html>"
+                + "<div style='font-size:13px;'><b>Sistem Manajemen Event &amp; Workshop</b></div>"
+                + "<div style='margin-top:4px;'>Aplikasi desktop berbasis <b>Java Swing</b> dengan tema <b>FlatLaf 3.6</b> "
+                + "dan sistem desain terpusat <code>UiTheme</code> (Off-White <code>#F5F3EE</code>, Charcoal <code>#1C1C1A</code>, "
+                + "Safety Orange <code>#FF4F00</code> / <code>#E04400</code>).</div>"
+                + "<div style='margin-top:6px;'><b>Cakupan Layar (UI):</b> FormUtama (direktori &amp; alur 01&rarr;04), "
+                + "FormSesiWorkshop, FormPeserta, FormPendaftaran, dan FormPembayaran.</div>"
+                + "</html>");
+        lblApp.setFont(UiTheme.fontBody(12f));
+        lblApp.setForeground(UiTheme.TEXT);
+        lblApp.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JPanel timBox = new JPanel();
+        timBox.setLayout(new BoxLayout(timBox, BoxLayout.Y_AXIS));
+        timBox.setBackground(UiTheme.SURFACE_SUBTLE);
+        timBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        timBox.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UiTheme.BORDER),
+                new EmptyBorder(10, 12, 10, 12)
+        ));
+
+        JLabel lblTimTitle = new JLabel("PEMBAGIAN TIM & PERAN");
+        lblTimTitle.setFont(UiTheme.fontMonoBold(10.5f));
+        lblTimTitle.setForeground(UiTheme.PRIMARY_TEXT);
+        lblTimTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel lblTim = new JLabel("<html>"
+                + "&bull; <b>Rafi Athallah Handokoputra (250119020)</b> &mdash; Tampilan (GUI), Form Swing &amp; UiTheme<br/>"
+                + "&bull; <b>Aditya Firmansyah (250119001)</b> &mdash; DAO &amp; Service (CRUD master, transaksi, tagihan)<br/>"
+                + "&bull; <b>Ivanaya Wistyana Wibowo (250119012)</b> &mdash; Model Data (Peserta, Mahasiswa, Vip, SesiWorkshop)<br/>"
+                + "&bull; <b>Vyka Amanul Alam (250119024)</b> &mdash; Database MySQL &amp; KoneksiDB"
+                + "</html>");
+        lblTim.setFont(UiTheme.fontBody(12f));
+        lblTim.setForeground(UiTheme.TEXT);
+        lblTim.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        timBox.add(lblTimTitle);
+        timBox.add(Box.createVerticalStrut(5));
+        timBox.add(lblTim);
+
+        JPanel scopeBox = new JPanel();
+        scopeBox.setLayout(new BoxLayout(scopeBox, BoxLayout.Y_AXIS));
+        scopeBox.setBackground(UiTheme.BACKGROUND);
+        scopeBox.setAlignmentX(Component.LEFT_ALIGNMENT);
+        scopeBox.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(UiTheme.BORDER),
+                new EmptyBorder(10, 12, 10, 12)
+        ));
+
+        JLabel lblScopeTitle = new JLabel("CATATAN TAMPILAN & LINGKUNGAN");
+        lblScopeTitle.setFont(UiTheme.fontMonoBold(10.5f));
+        lblScopeTitle.setForeground(UiTheme.TEXT);
+        lblScopeTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        JLabel lblScope = new JLabel("<html>"
+                + "&bull; <b>Batasan saat ini:</b> belum ada login panitia, pencarian/filter, cetak bukti, maupun input voucher di form.<br/>"
+                + "&bull; <b>Pemisahan tugas:</b> form memanggil DAO/Service tanpa menulis SQL langsung; detail query &amp; koneksi dibahas pada bagian tim terkait.<br/>"
+                + "&bull; <b>Runtime:</b> JDK 26 &bull; Apache NetBeans &amp; Maven &bull; MySQL 8.0.30 (port 3306, Laragon)."
+                + "</html>");
+        lblScope.setFont(UiTheme.fontBody(11.5f));
+        lblScope.setForeground(UiTheme.MUTED);
+        lblScope.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        scopeBox.add(lblScopeTitle);
+        scopeBox.add(Box.createVerticalStrut(5));
+        scopeBox.add(lblScope);
+
+        body.add(lblApp);
+        body.add(Box.createVerticalStrut(12));
+        body.add(timBox);
+        body.add(Box.createVerticalStrut(12));
+        body.add(scopeBox);
+
+        JScrollPane scrollPane = new JScrollPane(body);
+        scrollPane.setBorder(BorderFactory.createEmptyBorder());
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBackground(UiTheme.BACKGROUND);
+        wrapper.setBorder(new EmptyBorder(14, 14, 10, 14));
+        wrapper.add(scrollPane, BorderLayout.CENTER);
+
+        JButton btnTutup = new JButton("Tutup");
+        UiTheme.primaryButton(btnTutup);
+        btnTutup.setMargin(new Insets(6, 18, 6, 18));
+        btnTutup.addActionListener(e -> dialog.dispose());
+
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        footer.setBackground(UiTheme.BACKGROUND);
+        footer.setBorder(new EmptyBorder(0, 14, 10, 14));
+        footer.add(btnTutup);
+
+        dialog.add(header, BorderLayout.NORTH);
+        dialog.add(wrapper, BorderLayout.CENTER);
+        dialog.add(footer, BorderLayout.SOUTH);
+
+        dialog.setSize(610, 455);
+        dialog.setMinimumSize(new Dimension(520, 360));
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
+    }
+    
     private JButton makeSidebarButton(String title, String number, String iconType, JButton target) {
         JButton navBtn = new JButton();
         navBtn.setLayout(new BorderLayout());
