@@ -11,16 +11,15 @@ package com.mycompany.eventworkshopapp.dao;
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import java.math.BigDecimal;
 import java.sql.*;
+import java.util.List;
 
 public class PembayaranDAO {
-    // hasil: {total_tagihan, status}
     public Object[] cari(int id) throws SQLException {
         try (Connection c = KoneksiDB.getKoneksi()) {
             return ambil(c, id, "");
         }
     }
 
-    // hasil: uang kembalian
     public BigDecimal bayar(int id, String metode, BigDecimal nominal) throws SQLException {
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);
@@ -51,7 +50,7 @@ public class PembayaranDAO {
             return nominal.subtract(total);
         }
     }
-
+    
     private Object[] ambil(Connection c, int id, String kunci) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
                 "SELECT total_tagihan, status FROM pendaftaran WHERE id_pendaftaran=?" + kunci)) {
@@ -61,5 +60,9 @@ public class PembayaranDAO {
                 return new Object[]{rs.getBigDecimal(1), rs.getString(2)};
             }
         }
+    }
+
+    public List<Object[]> ambilRiwayat() throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
     }
 }

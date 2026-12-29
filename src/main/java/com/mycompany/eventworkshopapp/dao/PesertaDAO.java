@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PesertaDAO {
-    public void tambah(Peserta p) throws SQLException {
+        public void tambah(Peserta p) throws SQLException {
         String sql = "INSERT INTO peserta (nama_peserta, kontak, tipe_peserta) VALUES (?, ?, ?)";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNamaPeserta());
@@ -40,7 +40,7 @@ public class PesertaDAO {
         }
         return daftar;
     }
-        public void ubah(Peserta p) throws SQLException {
+    public void ubah(Peserta p) throws SQLException {
         String sql = "UPDATE peserta SET nama_peserta=?, kontak=?, tipe_peserta=? WHERE id_peserta=?";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNamaPeserta());
@@ -57,5 +57,9 @@ public class PesertaDAO {
             ps.setInt(1, id);
             ps.executeUpdate();
         }
+    }
+    
+    public List<Peserta> cari(String kataKunci) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
     }
 }

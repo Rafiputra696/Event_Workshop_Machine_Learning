@@ -10,10 +10,13 @@ package com.mycompany.eventworkshopapp.dao;
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import com.mycompany.eventworkshopapp.model.Mahasiswa;
+import com.mycompany.eventworkshopapp.model.Pendaftaran;
 import com.mycompany.eventworkshopapp.model.Peserta;
+import com.mycompany.eventworkshopapp.model.StatusPendaftaran;
 import com.mycompany.eventworkshopapp.model.Vip;
 import com.mycompany.eventworkshopapp.service.KuotaHabisException;
 import com.mycompany.eventworkshopapp.service.LayananPendaftaran;
+import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +24,7 @@ import java.util.List;
 public class PendaftaranDAO {
     public void daftar(String peserta, String idSesi, int jumlah) throws SQLException, KuotaHabisException {
         try (Connection c = KoneksiDB.getKoneksi()) {
-            c.setAutoCommit(false); // batal otomatis kalau koneksi ditutup sebelum commit
+            c.setAutoCommit(false); 
             Peserta p = cariPeserta(c, peserta);
             double harga;
             try (PreparedStatement ps = c.prepareStatement(
@@ -53,7 +56,7 @@ public class PendaftaranDAO {
         }
     }
 
-    private Peserta cariPeserta(Connection c, String kunci) throws SQLException {
+        private Peserta cariPeserta(Connection c, String kunci) throws SQLException {
         try (PreparedStatement ps = c.prepareStatement(
                 "SELECT * FROM peserta WHERE nama_peserta=? OR CAST(id_peserta AS CHAR)=?")) {
             ps.setString(1, kunci);
@@ -97,5 +100,26 @@ public class PendaftaranDAO {
             }
         }
         return daftar;
+    }
+
+    public int batalkanYangKadaluarsa() throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public int daftar(int idPeserta, String idSesi, int jumlah, BigDecimal diskonPersen)
+            throws SQLException, KuotaHabisException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public Pendaftaran cari(int idPendaftaran) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public List<Object[]> ambilByStatus(StatusPendaftaran status) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+    }
+
+    public List<Object[]> ambilPesertaPerSesi(String idSesi) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
     }
 }

@@ -3,3 +3,4 @@ build/
 dist/
 .nb-gradle/
 nbactions.xml
+db.properties

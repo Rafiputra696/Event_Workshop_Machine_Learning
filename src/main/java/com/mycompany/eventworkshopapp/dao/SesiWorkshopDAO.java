@@ -10,6 +10,7 @@ package com.mycompany.eventworkshopapp.dao;
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import com.mycompany.eventworkshopapp.model.SesiWorkshop;
+import com.mycompany.eventworkshopapp.model.StatusSesi;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,14 +44,15 @@ public class SesiWorkshopDAO {
             while (rs.next()) {
                 daftar.add(new SesiWorkshop(rs.getString("id_sesi"), rs.getString("judul_sesi"),
                         rs.getString("sumber_sesi"), rs.getDate("jadwal"), rs.getDouble("harga_dasar"),
-                        rs.getInt("kuota_total"), rs.getInt("sisa_kuota")));
+                        rs.getInt("kuota_total"), rs.getInt("sisa_kuota"),
+                        rs.getTime("jam_mulai").toLocalTime(), rs.getTime("jam_selesai").toLocalTime(),
+                        StatusSesi.valueOf(rs.getString("status_sesi"))));
             }
         }
         return daftar;
     }
 
     public boolean ubah(SesiWorkshop s) throws SQLException {
-        // sisa_kuota dihitung dulu, sebelum kuota_total diganti
         String sql = "UPDATE sesi_workshop SET judul_sesi=?, sumber_sesi=?, jadwal=?, harga_dasar=?, "
                 + "sisa_kuota = sisa_kuota + (? - kuota_total), kuota_total=? "
                 + "WHERE id_sesi=? AND sisa_kuota + (? - kuota_total) >= 0";
@@ -65,5 +67,25 @@ public class SesiWorkshopDAO {
             ps.setInt(8, s.kuotaTotal());
             return ps.executeUpdate() > 0;
         }
+    }
+    
+    public void hapus(String idSesi) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public void arsipkan(String idSesi) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public List<SesiWorkshop> ambilBisaDidaftar() throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
+    }
+
+    public List<SesiWorkshop> cari(String kataKunci) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+    }
+
+    public boolean adaBentrok(SesiWorkshop s) throws SQLException {
+        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 2)");
     }
 }
