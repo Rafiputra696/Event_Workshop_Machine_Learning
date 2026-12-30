@@ -25,7 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PendaftaranDAO {
-    private static final int DURASI_BAYAR_JAM = 24;
+        private static final int DURASI_BAYAR_JAM = 24;
 
     public void daftar(String peserta, String idSesi, int jumlah) throws SQLException, KuotaHabisException {
         int idPeserta;
@@ -148,27 +148,48 @@ public class PendaftaranDAO {
     }
 
     public List<Object[]> ambilSemua() throws SQLException {
+        return ambilDaftar(null);
+    }
+
+    public List<Object[]> ambilByStatus(StatusPendaftaran status) throws SQLException {
+        return ambilDaftar(status);
+    }
+
+    public List<Object[]> ambilPesertaPerSesi(String idSesi) throws SQLException {
         batalkanYangKadaluarsa();
         List<Object[]> daftar = new ArrayList<>();
-        String sql = "SELECT d.id_pendaftaran, p.nama_peserta, d.id_sesi, d.jumlah_tiket, d.total_tagihan, d.status "
-                + "FROM pendaftaran d JOIN peserta p ON p.id_peserta = d.id_peserta ORDER BY d.id_pendaftaran";
-        try (Connection c = KoneksiDB.getKoneksi();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                daftar.add(new Object[]{rs.getInt(1), rs.getString(2), rs.getString(3),
-                    rs.getInt(4), rs.getBigDecimal(5), rs.getString(6)});
+        String sql = "SELECT d.id_pendaftaran, p.nama_peserta, p.kontak, p.tipe_peserta, d.jumlah_tiket, d.status "
+                + "FROM pendaftaran d JOIN peserta p ON p.id_peserta = d.id_peserta "
+                + "WHERE d.id_sesi=? AND d.status<>'BATAL' ORDER BY p.nama_peserta";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, idSesi);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    daftar.add(new Object[]{rs.getInt(1), rs.getString(2), rs.getString(3),
+                        rs.getString(4), rs.getInt(5), rs.getString(6)});
+                }
             }
         }
         return daftar;
     }
 
-    public List<Object[]> ambilByStatus(StatusPendaftaran status) throws SQLException {
-        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
-    }
-
-    public List<Object[]> ambilPesertaPerSesi(String idSesi) throws SQLException {
-        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+    private List<Object[]> ambilDaftar(StatusPendaftaran status) throws SQLException {
+        batalkanYangKadaluarsa();
+        List<Object[]> daftar = new ArrayList<>();
+        String sql = "SELECT d.id_pendaftaran, p.nama_peserta, d.id_sesi, d.jumlah_tiket, d.total_tagihan, d.status "
+                + "FROM pendaftaran d JOIN peserta p ON p.id_peserta = d.id_peserta "
+                + (status == null ? "" : "WHERE d.status=? ")
+                + "ORDER BY d.id_pendaftaran";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            if (status != null) ps.setString(1, status.name());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    daftar.add(new Object[]{rs.getInt(1), rs.getString(2), rs.getString(3),
+                        rs.getInt(4), rs.getBigDecimal(5), rs.getString(6)});
+                }
+            }
+        }
+        return daftar;
     }
 
     private boolean batalkan(Connection c, int id, String alasan) throws SQLException {

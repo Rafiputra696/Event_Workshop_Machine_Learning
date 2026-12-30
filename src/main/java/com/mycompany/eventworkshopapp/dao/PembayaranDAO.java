@@ -13,6 +13,7 @@ import com.mycompany.eventworkshopapp.model.AuditLog;
 import com.mycompany.eventworkshopapp.model.UserSession;
 import java.math.BigDecimal;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class PembayaranDAO {
@@ -71,7 +72,21 @@ public class PembayaranDAO {
     }
 
     public List<Object[]> ambilRiwayat() throws SQLException {
-        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+        List<Object[]> daftar = new ArrayList<>();
+        String sql = "SELECT b.id_pembayaran, b.id_pendaftaran, p.nama_peserta, d.id_sesi, d.total_tagihan, "
+                + "b.metode_bayar, b.nominal_bayar, b.kembalian, b.tanggal_bayar FROM pembayaran b "
+                + "JOIN pendaftaran d ON d.id_pendaftaran = b.id_pendaftaran "
+                + "JOIN peserta p ON p.id_peserta = d.id_peserta ORDER BY b.tanggal_bayar DESC, b.id_pembayaran DESC";
+        try (Connection c = KoneksiDB.getKoneksi();
+             PreparedStatement ps = c.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                daftar.add(new Object[]{rs.getInt(1), rs.getInt(2), rs.getString(3), rs.getString(4),
+                    rs.getBigDecimal(5), rs.getString(6), rs.getBigDecimal(7), rs.getBigDecimal(8),
+                    rs.getTimestamp(9)});
+            }
+        }
+        return daftar;
     }
 
     private void kunciSesi(Connection c, int id) throws SQLException {

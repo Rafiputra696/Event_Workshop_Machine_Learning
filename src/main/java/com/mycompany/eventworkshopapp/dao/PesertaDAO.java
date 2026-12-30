@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PesertaDAO {
-        public void tambah(Peserta p) throws SQLException {
+    public void tambah(Peserta p) throws SQLException {
         String sql = "INSERT INTO peserta (nama_peserta, kontak, tipe_peserta) VALUES (?, ?, ?)";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNamaPeserta());
@@ -26,20 +26,9 @@ public class PesertaDAO {
     }
 
     public List<Peserta> ambilSemua() throws SQLException {
-        List<Peserta> daftar = new ArrayList<>();
-        String sql = "SELECT * FROM peserta ORDER BY id_peserta";
-        try (Connection c = KoneksiDB.getKoneksi();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                Peserta p = new Peserta(rs.getInt("id_peserta"),
-                        rs.getString("nama_peserta"), rs.getString("kontak"));
-                p.setTipePeserta(rs.getString("tipe_peserta"));
-                daftar.add(p);
-            }
-        }
-        return daftar;
+        return cari("");
     }
+
     public void ubah(Peserta p) throws SQLException {
         String sql = "UPDATE peserta SET nama_peserta=?, kontak=?, tipe_peserta=? WHERE id_peserta=?";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -58,8 +47,25 @@ public class PesertaDAO {
             ps.executeUpdate();
         }
     }
-    
+
     public List<Peserta> cari(String kataKunci) throws SQLException {
-        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+        List<Peserta> daftar = new ArrayList<>();
+        String sql = "SELECT * FROM peserta WHERE nama_peserta LIKE ? OR kontak LIKE ? OR tipe_peserta LIKE ? "
+                + "ORDER BY id_peserta";
+        String pola = "%" + (kataKunci == null ? "" : kataKunci.trim()) + "%";
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, pola);
+            ps.setString(2, pola);
+            ps.setString(3, pola);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Peserta p = new Peserta(rs.getInt("id_peserta"),
+                            rs.getString("nama_peserta"), rs.getString("kontak"));
+                    p.setTipePeserta(rs.getString("tipe_peserta"));
+                    daftar.add(p);
+                }
+            }
+        }
+        return daftar;
     }
 }

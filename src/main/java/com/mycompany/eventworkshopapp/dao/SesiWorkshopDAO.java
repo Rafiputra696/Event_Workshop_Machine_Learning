@@ -150,20 +150,25 @@ public class SesiWorkshopDAO {
     }
 
     public List<SesiWorkshop> cari(String kataKunci) throws SQLException {
-        throw new UnsupportedOperationException("Belum diimplementasi (Tahap 3)");
+        String pola = "%" + (kataKunci == null ? "" : kataKunci.trim()) + "%";
+        return ambil("SELECT * FROM sesi_workshop WHERE id_sesi LIKE ? OR judul_sesi LIKE ? "
+                + "OR sumber_sesi LIKE ? OR CAST(jadwal AS CHAR) LIKE ? ORDER BY id_sesi", pola, pola, pola, pola);
     }
 
-    private List<SesiWorkshop> ambil(String sql) throws SQLException {
+    private List<SesiWorkshop> ambil(String sql, String... parameter) throws SQLException {
         List<SesiWorkshop> daftar = new ArrayList<>();
-        try (Connection c = KoneksiDB.getKoneksi();
-             PreparedStatement ps = c.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                daftar.add(new SesiWorkshop(rs.getString("id_sesi"), rs.getString("judul_sesi"),
-                        rs.getString("sumber_sesi"), rs.getDate("jadwal"), rs.getDouble("harga_dasar"),
-                        rs.getInt("kuota_total"), rs.getInt("sisa_kuota"),
-                        rs.getTime("jam_mulai").toLocalTime(), rs.getTime("jam_selesai").toLocalTime(),
-                        StatusSesi.valueOf(rs.getString("status_sesi"))));
+        try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
+            for (int i = 0; i < parameter.length; i++) {
+                ps.setString(i + 1, parameter[i]);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    daftar.add(new SesiWorkshop(rs.getString("id_sesi"), rs.getString("judul_sesi"),
+                            rs.getString("sumber_sesi"), rs.getDate("jadwal"), rs.getDouble("harga_dasar"),
+                            rs.getInt("kuota_total"), rs.getInt("sisa_kuota"),
+                            rs.getTime("jam_mulai").toLocalTime(), rs.getTime("jam_selesai").toLocalTime(),
+                            StatusSesi.valueOf(rs.getString("status_sesi"))));
+                }
             }
         }
         return daftar;
