@@ -10,12 +10,15 @@ package com.mycompany.eventworkshopapp.dao;
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import com.mycompany.eventworkshopapp.model.Peserta;
+import com.mycompany.eventworkshopapp.model.RoleUser;
+import com.mycompany.eventworkshopapp.service.AuthService;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PesertaDAO {
     public void tambah(Peserta p) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         String sql = "INSERT INTO peserta (nama_peserta, kontak, tipe_peserta) VALUES (?, ?, ?)";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNamaPeserta());
@@ -30,6 +33,7 @@ public class PesertaDAO {
     }
 
     public void ubah(Peserta p) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         String sql = "UPDATE peserta SET nama_peserta=?, kontak=?, tipe_peserta=? WHERE id_peserta=?";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setString(1, p.getNamaPeserta());
@@ -41,6 +45,7 @@ public class PesertaDAO {
     }
 
     public void hapus(int id) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         String sql = "DELETE FROM peserta WHERE id_peserta=?";
         try (Connection c = KoneksiDB.getKoneksi(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, id);

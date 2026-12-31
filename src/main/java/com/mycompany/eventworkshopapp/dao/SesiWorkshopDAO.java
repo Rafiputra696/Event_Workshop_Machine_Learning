@@ -10,9 +10,11 @@ package com.mycompany.eventworkshopapp.dao;
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import com.mycompany.eventworkshopapp.model.AuditLog;
+import com.mycompany.eventworkshopapp.model.RoleUser;
 import com.mycompany.eventworkshopapp.model.SesiWorkshop;
 import com.mycompany.eventworkshopapp.model.StatusSesi;
 import com.mycompany.eventworkshopapp.model.UserSession;
+import com.mycompany.eventworkshopapp.service.AuthService;
 import java.sql.*;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -23,6 +25,7 @@ public class SesiWorkshopDAO {
     private static final LocalTime SELESAI_BAWAAN = LocalTime.of(17, 0);
 
     public void tambah(SesiWorkshop s) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         LocalTime mulai = s.jamMulai() != null ? s.jamMulai() : MULAI_BAWAAN;
         LocalTime selesai = s.jamSelesai() != null ? s.jamSelesai() : SELESAI_BAWAAN;
         validasiJam(mulai, selesai);
@@ -61,6 +64,7 @@ public class SesiWorkshopDAO {
     }
 
     public boolean ubah(SesiWorkshop s) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);
             LocalTime mulai;
@@ -107,6 +111,7 @@ public class SesiWorkshopDAO {
     }
 
     public void hapus(String idSesi) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);
             kunci(c, idSesi);
@@ -128,6 +133,7 @@ public class SesiWorkshopDAO {
     }
 
     public void arsipkan(String idSesi) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);
             kunci(c, idSesi);

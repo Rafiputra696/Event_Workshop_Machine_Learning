@@ -1,3 +1,4 @@
 db.url=jdbc:mysql://localhost:3306/db_event_workshop?serverTimezone=Asia/Jakarta
 db.user=root
 db.password=
+keamanan.aktif=false

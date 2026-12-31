@@ -10,7 +10,9 @@ package com.mycompany.eventworkshopapp.dao;
  */
 import com.mycompany.eventworkshopapp.database.KoneksiDB;
 import com.mycompany.eventworkshopapp.model.AuditLog;
+import com.mycompany.eventworkshopapp.model.RoleUser;
 import com.mycompany.eventworkshopapp.model.UserSession;
+import com.mycompany.eventworkshopapp.service.AuthService;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
@@ -25,6 +27,7 @@ public class PembayaranDAO {
     }
 
     public BigDecimal bayar(int id, String metode, BigDecimal nominal) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         new PendaftaranDAO().batalkanYangKadaluarsa();
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);

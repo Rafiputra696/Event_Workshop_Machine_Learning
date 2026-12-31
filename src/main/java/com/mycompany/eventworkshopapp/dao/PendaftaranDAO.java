@@ -13,10 +13,12 @@ import com.mycompany.eventworkshopapp.model.AuditLog;
 import com.mycompany.eventworkshopapp.model.Mahasiswa;
 import com.mycompany.eventworkshopapp.model.Pendaftaran;
 import com.mycompany.eventworkshopapp.model.Peserta;
+import com.mycompany.eventworkshopapp.model.RoleUser;
 import com.mycompany.eventworkshopapp.model.StatusPendaftaran;
 import com.mycompany.eventworkshopapp.model.TipePeserta;
 import com.mycompany.eventworkshopapp.model.UserSession;
 import com.mycompany.eventworkshopapp.model.Vip;
+import com.mycompany.eventworkshopapp.service.AuthService;
 import com.mycompany.eventworkshopapp.service.KuotaHabisException;
 import com.mycompany.eventworkshopapp.service.LayananPendaftaran;
 import java.math.BigDecimal;
@@ -25,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PendaftaranDAO {
-        private static final int DURASI_BAYAR_JAM = 24;
+    private static final int DURASI_BAYAR_JAM = 24;
 
     public void daftar(String peserta, String idSesi, int jumlah) throws SQLException, KuotaHabisException {
         int idPeserta;
@@ -37,6 +39,7 @@ public class PendaftaranDAO {
 
     public int daftar(int idPeserta, String idSesi, int jumlah, BigDecimal diskonPersen)
             throws SQLException, KuotaHabisException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         if (jumlah < 1) throw new SQLException("Jumlah tiket minimal 1.");
         batalkanYangKadaluarsa();
         try (Connection c = KoneksiDB.getKoneksi()) {
@@ -118,6 +121,7 @@ public class PendaftaranDAO {
     }
 
     public void batal(int id) throws SQLException {
+        new AuthService().wajibRole(RoleUser.ADMIN);
         try (Connection c = KoneksiDB.getKoneksi()) {
             c.setAutoCommit(false);
             if (!batalkan(c, id, "MANUAL")) {
